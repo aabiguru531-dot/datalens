@@ -231,6 +231,197 @@
       font-size: .9rem;
     }
 
+    .dashboard { margin-top: 82px; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 {
+      margin: 8px 0 0;
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      letter-spacing: -.055em;
+      line-height: 1.1;
+    }
+
+    .section-heading p {
+      max-width: 430px;
+      margin: 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .metric {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 1.7rem;
+      letter-spacing: -.05em;
+    }
+
+    .dashboard-subhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 36px 0 14px;
+    }
+
+    .dashboard-subhead h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      letter-spacing: -.03em;
+    }
+
+    .load-status {
+      margin: 0;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .chart-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .chart-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .chart-card h4 {
+      margin: 0;
+      padding: 17px 18px 0;
+      font-size: .98rem;
+    }
+
+    .chart-card p {
+      margin: 4px 18px 12px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .chart-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: white;
+    }
+
+    .code-explorer {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .explorer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .explorer-toolbar label {
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    .explorer-toolbar input {
+      width: min(330px, 58%);
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--ink);
+      font: inherit;
+      font-size: .88rem;
+    }
+
+    .explorer-toolbar input:focus-visible {
+      outline: 3px solid #8bb69c;
+      outline-offset: 2px;
+    }
+
+    .notebook-cells { padding: 0 16px; }
+
+    .notebook-cell {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .notebook-cell:last-child { border-bottom: 0; }
+
+    .notebook-cell summary {
+      padding: 15px 2px;
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .notebook-cell summary::marker { color: var(--green); }
+
+    .notebook-cell pre {
+      overflow-x: auto;
+      margin: 0 0 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #f2f5f1;
+      color: #293b30;
+      font: .8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .notebook-cell .output-label {
+      display: block;
+      margin: 0 0 7px;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 24px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .source-link { font-size: .83rem; }
+
     footer {
       padding: 22px 0;
       border-top: 1px solid var(--line);
@@ -244,6 +435,12 @@
       .visual { min-height: 300px; }
       .topics { grid-template-columns: 1fr; margin-top: 46px; }
       .topic { min-height: auto; }
+      .dashboard { margin-top: 56px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 10px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .chart-gallery { grid-template-columns: 1fr; }
+      .explorer-toolbar { align-items: stretch; flex-direction: column; gap: 8px; }
+      .explorer-toolbar input { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -268,7 +465,7 @@
           <h1 id="page-title">Find the story in every table.</h1>
           <p class="intro">An exploratory look at restaurant bills and tipping patterns, turning a familiar dataset into clear visual insights.</p>
           <div class="actions">
-            <a class="button" href="https://github.com/aabiguru531-dot/datalens/blob/main/project_02_visualization.ipynb">Explore the notebook</a>
+            <a class="button" href="#dashboard">Explore the dashboard</a>
             <a class="text-link" href="https://github.com/aabiguru531-dot/datalens">View project on GitHub</a>
           </div>
         </div>
@@ -305,9 +502,159 @@
           <p>See how bill size, meal time, and tips relate to each other.</p>
         </article>
       </section>
+
+      <section class="dashboard" id="dashboard" aria-labelledby="dashboard-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Notebook results</p>
+            <h2 id="dashboard-title">Restaurant insights</h2>
+          </div>
+          <p>Browse the plots and expand each notebook cell to inspect the Python code and its saved output.</p>
+        </div>
+
+        <div class="metrics" aria-label="Key notebook findings">
+          <article class="metric"><span>Meals in dataset</span><strong>244</strong></article>
+          <article class="metric"><span>Average bill</span><strong>$19.79</strong></article>
+          <article class="metric"><span>Average tip</span><strong>$3.00</strong></article>
+          <article class="metric"><span>Bill–tip correlation</span><strong>0.68</strong></article>
+        </div>
+
+        <div class="dashboard-subhead">
+          <h3>Plots from the notebook</h3>
+          <p class="load-status" id="load-status" role="status" aria-live="polite">Loading notebook results…</p>
+        </div>
+        <div class="chart-gallery" id="chart-gallery" aria-label="Notebook charts"></div>
+
+        <div class="dashboard-subhead">
+          <h3>Explore the notebook cells</h3>
+          <a class="text-link source-link" href="https://github.com/aabiguru531-dot/datalens/blob/main/project_02_visualization.ipynb">Open original notebook</a>
+        </div>
+        <div class="code-explorer">
+          <div class="explorer-toolbar">
+            <label for="cell-search">Find a notebook cell</label>
+            <input id="cell-search" type="search" placeholder="Search code and outputs">
+          </div>
+          <div class="notebook-cells" id="notebook-cells"></div>
+        </div>
+      </section>
     </main>
 
     <footer>DataLens · A restaurant data visualization project</footer>
   </div>
+  <script>
+    (() => {
+      const status = document.getElementById("load-status");
+      const gallery = document.getElementById("chart-gallery");
+      const cellsContainer = document.getElementById("notebook-cells");
+      const search = document.getElementById("cell-search");
+      const chartInfo = {
+        7: ["Bill distribution", "How total bills are distributed across meals."],
+        8: ["Average tip by day", "Average tip amounts compared across days."],
+        9: ["Tip ranges by day", "The spread of tip amounts on each day."],
+        10: ["Bill size and tip", "Bill and tip amounts, colored by meal time."],
+        11: ["Numeric correlations", "Correlations between the numeric columns."],
+        12: ["Analysis overview", "The notebook’s four plots in one dashboard."]
+      };
+      const cellTitles = [
+        "Welcome", "Import libraries", "Load the Tips dataset", "Dataset dimensions and types",
+        "Statistical summary", "Check missing values", "Explore categories", "Histogram: total bills",
+        "Bar chart: average tips by day", "Box plot: tips by day", "Scatter plot: bill and tip",
+        "Heatmap: numeric correlations", "Combined analysis dashboard", "Summary findings",
+        "Export project files"
+      ];
+      const textOf = value => Array.isArray(value) ? value.join("") : (value || "");
+
+      function addTextOutput(parent, output) {
+        const text = textOf(output.text) || textOf(output.data?.["text/plain"]);
+        if (!text) return;
+        const pre = document.createElement("pre");
+        pre.textContent = text;
+        parent.append(pre);
+      }
+
+      function renderNotebook(notebook) {
+        const codeCells = notebook.cells
+          .map((cell, index) => ({ cell, index }))
+          .filter(({ cell }) => cell.cell_type === "code" && textOf(cell.source).trim());
+
+        Object.entries(chartInfo).forEach(([cellNumber, info]) => {
+          const cell = notebook.cells[Number(cellNumber)];
+          const imageOutput = cell?.outputs?.find(output => output.data?.["image/png"]);
+          if (!imageOutput) return;
+
+          const card = document.createElement("article");
+          card.className = "chart-card";
+          const title = document.createElement("h4");
+          title.textContent = info[0];
+          const description = document.createElement("p");
+          description.textContent = info[1];
+          const image = document.createElement("img");
+          image.src = `data:image/png;base64,${textOf(imageOutput.data["image/png"])}`;
+          image.alt = info[0] + " chart from the DataLens notebook";
+          image.loading = "lazy";
+          card.append(title, description, image);
+          gallery.append(card);
+        });
+
+        codeCells.forEach(({ cell, index }) => {
+          const details = document.createElement("details");
+          details.className = "notebook-cell";
+          const summary = document.createElement("summary");
+          summary.textContent = cellTitles[index] || `Notebook cell ${index + 1}`;
+          const code = document.createElement("pre");
+          code.textContent = textOf(cell.source);
+          details.append(summary, code);
+
+          cell.outputs?.forEach(output => {
+            if (output.data?.["image/png"]) {
+              const label = document.createElement("span");
+              label.className = "output-label";
+              label.textContent = "Saved chart output";
+              const image = document.createElement("img");
+              image.src = `data:image/png;base64,${textOf(output.data["image/png"])}`;
+              image.alt = `Chart output for ${summary.textContent}`;
+              image.loading = "lazy";
+              image.style.cssText = "display:block;max-width:100%;height:auto;margin:0 0 16px;border-radius:8px";
+              details.append(label, image);
+            } else {
+              const outputText = document.createElement("div");
+              outputText.className = "cell-output";
+              addTextOutput(outputText, output);
+              if (outputText.childNodes.length) {
+                const label = document.createElement("span");
+                label.className = "output-label";
+                label.textContent = "Saved output";
+                details.append(label, outputText);
+              }
+            }
+          });
+          cellsContainer.append(details);
+        });
+
+        search.addEventListener("input", () => {
+          const query = search.value.trim().toLowerCase();
+          cellsContainer.querySelectorAll(".notebook-cell").forEach(cell => {
+            cell.hidden = !cell.textContent.toLowerCase().includes(query);
+          });
+        });
+
+        status.textContent = `${codeCells.length} cells loaded · plots and saved outputs shown below`;
+      }
+
+      fetch("./project_02_visualization.ipynb")
+        .then(response => {
+          if (!response.ok) throw new Error(`Notebook request failed (${response.status})`);
+          return response.json();
+        })
+        .then(renderNotebook)
+        .catch(error => {
+          status.textContent = "Notebook preview couldn’t load. Open the original notebook instead.";
+          const message = document.createElement("p");
+          message.className = "empty-state";
+          message.textContent = error.message;
+          gallery.append(message);
+        });
+    })();
+  </script>
 </body>
 </html>
